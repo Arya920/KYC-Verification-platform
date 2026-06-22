@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Agentic KYC</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-card-header {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+        
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .chart-card {
+            padding: 1.5rem;
+        }
+        
+        .chart-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo"><i class="fa-solid fa-shield-halved"></i> <span>Aegis</span>KYC</a>
+        <nav>
+            <a href="/">Onboarding</a>
+            <a href="/dashboard.html">Compliance Dashboard</a>
+            <a href="/analytics.html" class="active">Analytics</a>
+        </nav>
+    </header>
+
+    <div class="container fade-in">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h2>Platform Analytics</h2>
+                <p style="color: var(--text-muted);">Real-time performance metrics of the Agentic AI swarm.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="loadAnalytics()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+        </div>
+
+        <div class="stat-grid">
+            <div class="glass-panel stat-card">
+                <div class="stat-card-header">Total Cases Processed <i class="fa-solid fa-users"></i></div>
+                <div class="stat-value" id="stat-total">--</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-bottom: 3px solid var(--success);">
+                <div class="stat-card-header">Auto-Approval Rate <i class="fa-solid fa-bolt"></i></div>
+                <div class="stat-value" id="stat-approval-rate">--%</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-bottom: 3px solid var(--warning);">
+                <div class="stat-card-header">Avg. Processing Time <i class="fa-solid fa-stopwatch"></i></div>
+                <div class="stat-value" id="stat-time">--s</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-bottom: 3px solid var(--primary);">
+                <div class="stat-card-header">Avg. Risk Score <i class="fa-solid fa-gauge"></i></div>
+                <div class="stat-value" id="stat-risk">--</div>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+            <div class="glass-panel chart-card">
+                <h3 class="chart-title">Decision Distribution</h3>
+                <canvas id="decisionChart" height="250"></canvas>
+            </div>
+            <div class="glass-panel chart-card">
+                <h3 class="chart-title">Processing Volume (Last 7 Days)</h3>
+                <div style="height: 250px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+                    [Mock Data - Requires Historical DB]
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/analytics.js"></script>
+</body>
+</html>
