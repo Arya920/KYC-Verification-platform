@@ -3,195 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compliance Dashboard | Agentic KYC</title>
+    <title>Compliance Dashboard | KYC Verification Platform</title>
+    <meta name="description" content="Review KYC cases, manage compliance decisions, and track verification outcomes.">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .dashboard-layout {
             display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 2rem;
-            height: calc(100vh - 120px);
+            grid-template-columns: 340px 1fr;
+            gap: 1.5rem;
+            height: calc(100vh - 110px);
         }
-        
-        /* Queue Panel */
+
+        /* ── Queue Panel ─────────────────────────────────── */
         .queue-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-        
+
         .queue-header {
-            padding: 1rem 1.5rem;
+            padding: 0.85rem 1.25rem;
             border-bottom: 1px solid var(--border-color);
-            background: rgba(0,0,0,0.2);
+            background: var(--bg-sidebar);
             font-family: 'Outfit', sans-serif;
             font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        
+
         .queue-list {
             flex: 1;
             overflow-y: auto;
-            padding: 1rem;
+            padding: 0.75rem;
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            gap: 0.5rem;
         }
-        
+
         .queue-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 1rem;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
             cursor: pointer;
             transition: var(--transition);
         }
-        
-        .queue-item:hover, .queue-item.active {
-            background: rgba(99, 102, 241, 0.1);
-            border-color: var(--primary);
+
+        .queue-item:hover {
+            background: var(--bg-sidebar);
+            border-color: var(--border-color);
         }
-        
+
+        .queue-item.active {
+            border-color: var(--primary-accent);
+            background: #f0f4ff;
+        }
+
         .queue-item-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.35rem;
         }
-        
+
         .queue-item-name {
             font-weight: 600;
             font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-main);
         }
-        
+
         .queue-item-meta {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
         }
-        
-        /* Detail Panel */
+
+        /* ── Detail Panel ────────────────────────────────── */
         .detail-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-        
+
         .detail-header {
-            padding: 1.5rem;
+            padding: 1.25rem 1.5rem;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
+        .detail-header h2 {
+            font-size: 1.15rem;
+        }
+
         .detail-content {
             flex: 1;
             overflow-y: auto;
-            padding: 1.5rem;
+            padding: 1.25rem 1.5rem;
         }
-        
+
         .empty-state {
             height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: var(--text-muted);
+            color: var(--text-light);
             text-align: center;
         }
-        
+
         .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            opacity: 0.5;
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            color: #d0d0d0;
         }
-        
+
+        .empty-state h3 {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .empty-state p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
         .evidence-card {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--primary);
-            border-radius: var(--radius-sm);
-            padding: 1.2rem;
-            margin-bottom: 1rem;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--primary-accent);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
         }
-        
-        .evidence-card.danger { border-left-color: var(--danger); }
+
+        .evidence-card.danger  { border-left-color: var(--danger); }
         .evidence-card.warning { border-left-color: var(--warning); }
         .evidence-card.success { border-left-color: var(--success); }
-        
+
         .evidence-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 0.8rem;
+            align-items: center;
+            margin-bottom: 0.6rem;
         }
-        
+
         .evidence-title {
             font-weight: 600;
             font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
-        
+
         .evidence-list {
             list-style-type: none;
             padding: 0;
             margin: 0;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
-        
+
         .evidence-list li {
             position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.5rem;
-            line-height: 1.4;
+            padding-left: 1.25rem;
+            margin-bottom: 0.35rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
         }
-        
+
         .evidence-list li::before {
             content: '•';
             position: absolute;
-            left: 0.5rem;
-            color: var(--text-muted);
+            left: 0.35rem;
+            color: var(--text-light);
         }
-        
+
         .action-bar {
-            padding: 1.5rem;
+            padding: 1rem 1.5rem;
             border-top: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.3);
+            background: var(--bg-sidebar);
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             align-items: center;
         }
-        
+
         .reviewer-notes {
             flex: 1;
         }
-        
+
         .summary-box {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 1rem;
-            border-radius: var(--radius-sm);
-            margin-bottom: 1.5rem;
+            background: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.25rem;
         }
-        
+
         .summary-box h4 {
             color: var(--warning);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.35rem;
+            font-size: 0.85rem;
+        }
+
+        .summary-box p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Score circle for detail panel */
+        .score-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .score-circle .score-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            line-height: 1;
         }
     </style>
 </head>
 <body>
+    <div class="accent-bar"></div>
     <header>
-        <a href="/" class="logo"><i class="fa-solid fa-shield-halved"></i> <span>Aegis</span>KYC</a>
+        <a href="/" class="logo"><i class="fa-solid fa-shield-halved"></i> <span>KYC</span> Verify</a>
         <nav>
             <a href="/">Onboarding</a>
             <a href="/dashboard.html" class="active">Compliance Dashboard</a>
@@ -201,15 +257,16 @@
 
     <div class="container fade-in" style="max-width: 1400px; padding-top: 1rem;">
         <div class="dashboard-layout">
-            
+
             <!-- Queue Panel -->
             <div class="queue-panel glass-panel">
                 <div class="queue-header">
-                    Case Queue <span class="badge" style="float:right" id="queue-count">0</span>
+                    Case Queue <span class="badge" id="queue-count">0</span>
                 </div>
                 <div class="queue-list" id="queue-list">
-                    <!-- Loaded via JS -->
-                    <div style="text-align: center; padding: 2rem;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem;">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Loading...
+                    </div>
                 </div>
             </div>
 
@@ -220,30 +277,30 @@
                     <h3>No Case Selected</h3>
                     <p>Select a case from the queue to review findings.</p>
                 </div>
-                
+
                 <div id="case-detail" style="display: none; height: 100%; flex-direction: column;">
                     <div class="detail-header">
                         <div>
                             <h2 id="detail-name">...</h2>
-                            <div class="mt-1" style="color: var(--text-muted); font-size: 0.9rem;">
-                                Case ID: <span id="detail-id">...</span> • 
+                            <div class="mt-1" style="color: var(--text-muted); font-size: 0.8rem;">
+                                Case ID: <span id="detail-id">...</span> •
                                 <span id="detail-status">...</span>
                             </div>
                         </div>
-                        <div style="text-align: right;">
-                            <div class="score-circle" style="width: 60px; height: 60px; margin: 0; display: inline-flex; border-width: 4px;" id="detail-score-circle">
-                                <span class="score-val" style="font-size: 1.2rem;" id="detail-score">0</span>
+                        <div>
+                            <div class="score-circle" id="detail-score-circle">
+                                <span class="score-val" id="detail-score">0</span>
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="detail-content" id="detail-content">
                         <!-- Loaded via JS -->
                     </div>
-                    
+
                     <div class="action-bar" id="action-bar">
                         <div class="reviewer-notes">
-                            <input type="text" id="reviewer-notes" placeholder="Add reviewer notes..." style="width: 100%; background: var(--bg-dark);">
+                            <input type="text" id="reviewer-notes" placeholder="Add reviewer notes..." style="width: 100%;">
                         </div>
                         <button class="btn btn-success" onclick="submitDecision('APPROVE')"><i class="fa-solid fa-check"></i> Approve</button>
                         <button class="btn btn-danger" onclick="submitDecision('ESCALATE')"><i class="fa-solid fa-ban"></i> Reject</button>

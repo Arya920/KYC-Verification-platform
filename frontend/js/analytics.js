@@ -2,7 +2,7 @@ let decisionChartInstance = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     // Setup Chart default colors for our theme
-    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.color = '#757575';
     Chart.defaults.font.family = 'Inter';
     
     loadAnalytics();
@@ -27,14 +27,14 @@ async function loadAnalytics() {
             datasets: [{
                 data: [data.approved, data.review, data.escalated],
                 backgroundColor: [
-                    'rgba(16, 185, 129, 0.8)', // Success green
-                    'rgba(245, 158, 11, 0.8)', // Warning orange
-                    'rgba(239, 68, 68, 0.8)'   // Danger red
+                    'rgba(46, 125, 50, 0.85)',  // Corporate green
+                    'rgba(230, 81, 0, 0.85)',   // Corporate orange
+                    'rgba(198, 40, 40, 0.85)'   // Corporate red
                 ],
                 borderColor: [
-                    '#10b981',
-                    '#f59e0b',
-                    '#ef4444'
+                    '#2e7d32',
+                    '#e65100',
+                    '#c62828'
                 ],
                 borderWidth: 1,
                 hoverOffset: 4

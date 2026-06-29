@@ -146,7 +146,7 @@ async function loadCaseDetails(caseId, itemElement) {
             // Restore action bar
             actionBar.innerHTML = `
                 <div class="reviewer-notes">
-                    <input type="text" id="reviewer-notes" placeholder="Add reviewer notes..." style="width: 100%; background: var(--bg-dark);">
+                    <input type="text" id="reviewer-notes" placeholder="Add reviewer notes..." style="width: 100%;">
                 </div>
                 <button class="btn btn-success" onclick="submitDecision('APPROVE')"><i class="fa-solid fa-check"></i> Approve</button>
                 <button class="btn btn-danger" onclick="submitDecision('ESCALATE')"><i class="fa-solid fa-ban"></i> Reject</button>
